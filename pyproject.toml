@@ -4,14 +4,14 @@ version = "0.1.0"
 description = "Local telemetry for NEP BDM-2250 microinverters, published to MQTT with Home Assistant discovery"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi>=0.141.1",
-    "httpx>=0.28.1",
-    "opentelemetry-distro>=0.65b0",
-    "opentelemetry-exporter-otlp-proto-http>=1.44.0",
-    "opentelemetry-instrumentation-fastapi>=0.65b0",
-    "opentelemetry-instrumentation-httpx>=0.65b0",
-    "paho-mqtt>=2.1.0",
-    "uvicorn[standard]>=0.52.4",
+    "fastapi>=0.168.5",
+    "httpx>=0.29.0",
+    "opentelemetry-distro>=0.67b2",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
+    "opentelemetry-instrumentation-fastapi>=0.67b2",
+    "opentelemetry-instrumentation-httpx>=0.67b2",
+    "paho-mqtt>=2.2.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [tool.pytest.ini_options]
@@ -20,5 +20,5 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
+    "pytest>=9.2.0",
 ]
