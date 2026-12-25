@@ -1,0 +1,34 @@
+version: 2
+
+updates:
+  # Python dependencies, read from pyproject.toml and uv.lock.
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # One PR for all the OpenTelemetry packages: they are released together
+      # and pin each other, so bumping one alone usually fails to resolve.
+      opentelemetry:
+        patterns:
+          - "opentelemetry-*"
+      python-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Base images in the Dockerfile (python:3.14-slim, ghcr.io/astral-sh/uv).
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # Actions used in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"
